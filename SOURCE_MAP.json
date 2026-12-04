@@ -1,0 +1,122 @@
+{
+  "components": [
+    {
+      "id": "std-core",
+      "path": "core",
+      "projected_tree_digest": "sha256:79e8a5856751824cddd32d2764de27977f649e17e0e66279f3bc92fdf72db36f",
+      "repository": "marqdo-std-core",
+      "source_sha": "997a970f9e28ac7ada1384a9f0498d9826c63e77",
+      "source_tree_digest": "sha256:ed69034dc202986b5b30ec44189174da8f25bc282e4e864931072086a9f6862e",
+      "transform_digest": "sha256:a05a2016fe046ace2903dc6418a2baaff8898873375640ae1c76dc5ca8a6265c"
+    },
+    {
+      "id": "std-collections",
+      "path": "collections",
+      "projected_tree_digest": "sha256:7572653ad58cbb71994d89c16c510d052010500169f20dcf7e080872d637b351",
+      "repository": "marqdo-std-collections",
+      "source_sha": "3c93856bf5c5c2a051edc6ab786f484fd0291237",
+      "source_tree_digest": "sha256:a2860a38147b06b28783a5c411139926487b852f0d0c41dfd7e77083b94e1d51",
+      "transform_digest": "sha256:ac6ddb3bec1e259955443310cb924828b28781ccbc873514fb57266fb82386b3"
+    },
+    {
+      "id": "std-text",
+      "path": "text",
+      "projected_tree_digest": "sha256:d754565513e0ac0995ef765550b22abaf4a5340ec5f28c0e6cf389aa82349571",
+      "repository": "marqdo-std-text",
+      "source_sha": "cf359b9aa0e8a07e13224cf0858d0bc32fbc45ce",
+      "source_tree_digest": "sha256:57f3519ba4a3c6ebda4b4a824121147ffdaf934007bcd3fd6b0864be2b77dfdf",
+      "transform_digest": "sha256:4438ec06b247b45a5495475b21e9ddeb8a399d6860046dd6a2e728a5eb092d60"
+    },
+    {
+      "id": "std-encoding",
+      "path": "encoding",
+      "projected_tree_digest": "sha256:f0657d7d3adb9ccbad2673a9b11d5b7bb7b171478ab7877d7aa71da780119f8b",
+      "repository": "marqdo-std-encoding",
+      "source_sha": "1aab705e5b25445ff03b13dae6c867323d5b9028",
+      "source_tree_digest": "sha256:42b04bef89e184d38923d25b4ba071b7426729f755ccb0e3eacc161e513ca15b",
+      "transform_digest": "sha256:664a21bd3c7aaede964b52d18f8ede4e097ac15a82e81c535a06e33b31b9430b"
+    },
+    {
+      "id": "std-data",
+      "path": "data",
+      "projected_tree_digest": "sha256:465cd5550c40d80731bef4cc4f959753f930640f46692774ec232de0d28ce032",
+      "repository": "marqdo-std-data",
+      "source_sha": "bcaa3b38a2ea9c17409a20d54fd1ea3832444c04",
+      "source_tree_digest": "sha256:9e8686c818e0abc3e6541144019c584b803089d538368fd8f4889c8a1dedf37b",
+      "transform_digest": "sha256:d52ac5b36a4815eb5d29dc41293c7b6f1c695c9d44cbb7a18b36640fb0f0bfc2"
+    },
+    {
+      "id": "std-io",
+      "path": "io",
+      "projected_tree_digest": "sha256:609bc6bc936752c1cf6589aa0a35723ea4ac8f17f8fce2d6a9de1840a07ffa45",
+      "repository": "marqdo-std-io",
+      "source_sha": "eb6432f563bf8cb71f885021bdd926b763b45bd9",
+      "source_tree_digest": "sha256:e7218c0fdb8511ae069ffa535ce6dec0c594c9737a102e1774b45ddb991a7321",
+      "transform_digest": "sha256:f11a7c1fa9fc3f142da17e181f8a31544116c60f9e82ad9bbb0f6c70dafa4dc4"
+    },
+    {
+      "id": "std-fs",
+      "path": "fs",
+      "projected_tree_digest": "sha256:1a1b1f14dda459c0c2061719318dde30ce7c1d10820c78107c802757126a854e",
+      "repository": "marqdo-std-fs",
+      "source_sha": "91a4f8ea3a8e6b34c62383fc82a7dffc0b2fd691",
+      "source_tree_digest": "sha256:57cd7a1f90151118b388efc86b50d0c9f2f3d1e7a8ca373bb8b1949abe58d161",
+      "transform_digest": "sha256:673688f9c74e99287dc2f4e03b8ceb121cd261c256ce6baeedad48b5b5abd4e5"
+    },
+    {
+      "id": "std-system",
+      "path": "system",
+      "projected_tree_digest": "sha256:b27f9cbf2262eb84e875bef9a865fe2c6d915fe707d433c2de51911fddd3fa9a",
+      "repository": "marqdo-std-system",
+      "source_sha": "a202a89ef4a4505254d54a9275dd3eb3289a209b",
+      "source_tree_digest": "sha256:693bfa7ad240993f76fd2ed38b1abc073367d8f5176eb41f0a1457b41ba39e88",
+      "transform_digest": "sha256:64bb492a8f899f3bfbc250d3f8ff34ce106c2f6f9214fcfa6c6453fa35c1554a"
+    },
+    {
+      "id": "std-net",
+      "path": "net",
+      "projected_tree_digest": "sha256:8f8e201ed70cdf4c945731d4ee6b9a865010b3d65e241e911774b354277354fc",
+      "repository": "marqdo-std-net",
+      "source_sha": "8aad76d87f8b0ab5f563376da12713fb30a5a394",
+      "source_tree_digest": "sha256:cd20bea0752272ae3b82fb0a3e3546602688d82daedf3cb6baf5168387311063",
+      "transform_digest": "sha256:551b2e0f3a9a0ad7db60c1072842546eba2140cfd12a192f9fd89cbd56957ce3"
+    }
+  ],
+  "generated": [
+    {
+      "kind": "public-domain-checker",
+      "path": "scripts/check-domain.py"
+    },
+    {
+      "kind": "governed-workflow",
+      "path": ".github/workflows/ci.yml"
+    },
+    {
+      "kind": "governed-workflow",
+      "path": ".github/workflows/release.yml"
+    }
+  ],
+  "projected_tree_digest": "sha256:aa7aca02756b89d4f0671856e61c6d0c113417690a07eb6ad529dc8999016195",
+  "projection_policy_digest": "sha256:8504168219967d31872114b321fe6e44d7043d666d1fea3c9e256d8e705841e3",
+  "public_repository": "marqdo-std",
+  "schema": "marqdo.public-source-map",
+  "schema_version": 1,
+  "source": {
+    "domain_sha": "39226a99505a66950068fcee93be1536b39c95fb",
+    "root_sha": "d430373b154393271ea3ad5e4908d78e5f6bb3e3"
+  },
+  "transforms": [
+    {
+      "path": "AGENTS.md",
+      "projected_digest": "sha256:a9adf668a0b02f250a5aa3fb3a9236bd3fb776f21c7945cda0ed511bf61a4288",
+      "replacements": 1,
+      "source_digest": "sha256:dc8fd312e8808adda805e4436993e3cc4b6358e3e1855d5ab387c052fba67add"
+    },
+    {
+      "path": "README.md",
+      "projected_digest": "sha256:25c888c1ac6ceeebf49cdcaa8bf5a8d92f9c6db7df36af918f7f19b124ced256",
+      "replacements": 2,
+      "source_digest": "sha256:fd5932ce0ee1c657b40fd677eda4d1d2a456ceeee9afdcf4e44a6baae176ce38"
+    }
+  ]
+}

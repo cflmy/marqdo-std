@@ -1,0 +1,28 @@
+{
+  "schema": "marqdo.stdlib-test-case",
+  "schema_version": 1,
+  "name": "text",
+  "file": "text.mq.md",
+  "require_module": "text.mq.md",
+  "args": [],
+  "stdin": "",
+  "env": {},
+  "expected_stdout": "",
+  "expected_terminal": {
+    "items": [
+      {
+        "decimal": "2",
+        "type": "int"
+      },
+      {
+        "decimal": "195",
+        "type": "int"
+      },
+      {
+        "decimal": "169",
+        "type": "int"
+      }
+    ],
+    "type": "list"
+  }
+}

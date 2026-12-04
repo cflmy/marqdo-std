@@ -1,0 +1,41 @@
+{
+  "schema": "marqdo.stdlib-test-case",
+  "schema_version": 1,
+  "name": "process",
+  "file": "process.mq.md",
+  "require_module": "process.mq.md",
+  "args": [
+    "--allow-env",
+    "MARQDO_TEST_PROCESS_PROGRAM",
+    "--allow-process",
+    "$MARQDO_BIN"
+  ],
+  "stdin": "",
+  "env": {
+    "MARQDO_TEST_PROCESS_PROGRAM": "$MARQDO_BIN"
+  },
+  "expected_stdout": "",
+  "expected_terminal": {
+    "items": [
+      {
+        "type": "bool",
+        "value": true
+      },
+      {
+        "decimal": "0",
+        "type": "int"
+      },
+      {
+        "type": "text",
+        "value": {
+          "$bin_version": true
+        }
+      },
+      {
+        "type": "text",
+        "value": ""
+      }
+    ],
+    "type": "list"
+  }
+}

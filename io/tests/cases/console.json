@@ -1,0 +1,32 @@
+{
+  "schema": "marqdo.stdlib-test-case",
+  "schema_version": 1,
+  "name": "console",
+  "file": "console.mq.md",
+  "require_module": "io/console.mq.md",
+  "args": [],
+  "stdin": "hello\n",
+  "env": {},
+  "expected_stdout": "",
+  "expected_terminal": {
+    "items": [
+      {
+        "type": "bool",
+        "value": true
+      },
+      {
+        "type": "text",
+        "value": "hello"
+      }
+    ],
+    "type": "list"
+  },
+  "event_checks": [
+    {
+      "kind": "effect",
+      "payload": {
+        "operation": "resource.read"
+      }
+    }
+  ]
+}

@@ -1,0 +1,102 @@
+{
+  "schema": "marqdo.stdlib-test-case",
+  "schema_version": 1,
+  "name": "csv",
+  "file": "csv.mq.md",
+  "require_module": "data/csv.mq.md",
+  "args": [],
+  "stdin": "",
+  "env": {},
+  "expected_stdout": "",
+  "expected_terminal": {
+    "items": [
+      {
+        "items": [
+          {
+            "type": "text",
+            "value": "甲"
+          },
+          {
+            "type": "text",
+            "value": "乙,丙"
+          },
+          {
+            "type": "text",
+            "value": "说\"好"
+          }
+        ],
+        "type": "list"
+      },
+      {
+        "type": "text",
+        "value": "甲,\"乙,丙\",\"说\"\"好\""
+      },
+      {
+        "items": [
+          {
+            "type": "text",
+            "value": ""
+          }
+        ],
+        "type": "list"
+      },
+      {
+        "type": "text",
+        "value": "csv.unterminated_quote"
+      },
+      {
+        "items": [
+          {
+            "type": "text",
+            "value": "a"
+          },
+          {
+            "type": "text",
+            "value": "b"
+          }
+        ],
+        "type": "list"
+      },
+      {
+        "type": "bool",
+        "value": true
+      },
+      {
+        "items": [
+          {
+            "items": [
+              {
+                "type": "text",
+                "value": "甲"
+              },
+              {
+                "type": "text",
+                "value": "乙,丙"
+              }
+            ],
+            "type": "list"
+          },
+          {
+            "items": [
+              {
+                "type": "text",
+                "value": "说\"好"
+              },
+              {
+                "type": "text",
+                "value": "2"
+              }
+            ],
+            "type": "list"
+          }
+        ],
+        "type": "list"
+      },
+      {
+        "type": "text",
+        "value": "甲,\"乙,丙\"\n\"说\"\"好\",2"
+      }
+    ],
+    "type": "list"
+  }
+}

@@ -1,0 +1,52 @@
+{
+  "schema": "marqdo.stdlib-test-case",
+  "schema_version": 1,
+  "name": "path",
+  "file": "path.mq.md",
+  "require_module": "path.mq.md",
+  "args": [],
+  "stdin": "",
+  "env": {},
+  "expected_stdout": "",
+  "expected_terminal": {
+    "items": [
+      {
+        "type": "text",
+        "value": "a/b/c"
+      },
+      {
+        "type": "text",
+        "value": "c.txt"
+      },
+      {
+        "type": "text",
+        "value": "a/b"
+      },
+      {
+        "type": "text",
+        "value": "txt"
+      },
+      {
+        "type": "text",
+        "value": "a/c"
+      },
+      {
+        "type": "text",
+        "value": "/a/c"
+      },
+      {
+        "type": "text",
+        "value": "../a/b"
+      },
+      {
+        "type": "bool",
+        "value": true
+      },
+      {
+        "type": "bool",
+        "value": false
+      }
+    ],
+    "type": "list"
+  }
+}

@@ -1,0 +1,14 @@
+{
+  "schema": "marqdo.stdlib-test-case",
+  "schema_version": 1,
+  "name": "io",
+  "file": "io.mq.md",
+  "require_module": "io.mq.md",
+  "args": [],
+  "stdin": "",
+  "env": {},
+  "expected_stdout": "stdlib self-test\n",
+  "expected_terminal": {
+    "type": "none"
+  }
+}

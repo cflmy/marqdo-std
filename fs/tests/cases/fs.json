@@ -1,0 +1,98 @@
+{
+  "schema": "marqdo.stdlib-test-case",
+  "schema_version": 1,
+  "name": "fs",
+  "file": "fs.mq.md",
+  "require_module": "fs/file.mq.md",
+  "args": [
+    "--allow-read",
+    "out",
+    "--allow-read",
+    "out/**",
+    "--allow-write",
+    "out",
+    "--allow-write",
+    "out/**"
+  ],
+  "stdin": "",
+  "env": {},
+  "expected_stdout": "",
+  "expected_terminal": {
+    "items": [
+      {
+        "type": "bool",
+        "value": true
+      },
+      {
+        "decimal": "7",
+        "type": "int"
+      },
+      {
+        "type": "bool",
+        "value": true
+      },
+      {
+        "type": "text",
+        "value": "file"
+      },
+      {
+        "decimal": "7",
+        "type": "int"
+      },
+      {
+        "items": [
+          {
+            "type": "text",
+            "value": "fs-a.txt"
+          }
+        ],
+        "type": "list"
+      },
+      {
+        "type": "bool",
+        "value": true
+      },
+      {
+        "type": "bool",
+        "value": true
+      },
+      {
+        "type": "bool",
+        "value": true
+      },
+      {
+        "type": "text",
+        "value": "你好\n"
+      },
+      {
+        "decimal": "7",
+        "type": "int"
+      },
+      {
+        "type": "text",
+        "value": "你好\n世界\n"
+      },
+      {
+        "items": [
+          {
+            "type": "text",
+            "value": "fs-b.txt"
+          }
+        ],
+        "type": "list"
+      },
+      {
+        "type": "bool",
+        "value": true
+      },
+      {
+        "type": "bool",
+        "value": true
+      }
+    ],
+    "type": "list"
+  },
+  "clean": [
+    "out"
+  ]
+}

@@ -1,0 +1,44 @@
+{
+  "schema": "marqdo.stdlib-test-case",
+  "schema_version": 1,
+  "name": "datetime",
+  "file": "datetime.mq.md",
+  "require_module": "datetime.mq.md",
+  "args": [],
+  "stdin": "",
+  "env": {},
+  "expected_stdout": "",
+  "expected_terminal": {
+    "items": [
+      {
+        "type": "text",
+        "value": "1970-01-01T00:00:00Z"
+      },
+      {
+        "type": "text",
+        "value": "2023-11-14T22:13:20.123Z"
+      },
+      {
+        "decimal": "0",
+        "type": "int"
+      },
+      {
+        "decimal": "1795248000123",
+        "type": "int"
+      },
+      {
+        "type": "bool",
+        "value": false
+      },
+      {
+        "type": "bool",
+        "value": false
+      },
+      {
+        "type": "text",
+        "value": "1969-12-31T23:59:59.999Z"
+      }
+    ],
+    "type": "list"
+  }
+}

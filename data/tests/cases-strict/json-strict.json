@@ -1,0 +1,65 @@
+{
+  "schema": "marqdo.stdlib-test-case",
+  "schema_version": 1,
+  "name": "json-strict",
+  "file": "json-strict.mq.md",
+  "require_module": "data/json.mq.md",
+  "args": [],
+  "stdin": "",
+  "env": {},
+  "expected_stdout": "",
+  "expected_terminal": {
+    "type": "list",
+    "items": [
+      {
+        "type": "bool",
+        "value": true
+      },
+      {
+        "type": "bool",
+        "value": true
+      },
+      {
+        "type": "bool",
+        "value": false
+      },
+      {
+        "type": "text",
+        "value": "json.duplicate_key"
+      },
+      {
+        "type": "text",
+        "value": "json.duplicate_key"
+      },
+      {
+        "type": "text",
+        "value": "json.non_finite_number"
+      },
+      {
+        "type": "text",
+        "value": "json.non_finite_number"
+      },
+      {
+        "type": "bool",
+        "value": true
+      },
+      {
+        "type": "bool",
+        "value": false
+      },
+      {
+        "type": "bool",
+        "value": true
+      },
+      {
+        "type": "map",
+        "entries": {
+          "a": {
+            "type": "int",
+            "decimal": "2"
+          }
+        }
+      }
+    ]
+  }
+}

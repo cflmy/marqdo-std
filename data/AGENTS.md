@@ -1,0 +1,37 @@
+<!-- marqdo:repo-conventions v1 -->
+# AGENTS.md — std-data
+
+全局规范唯一来源：[marqdo 仓库开发规范](https://github.com/cflmy/marqdo/blob/main/docs/REPOSITORY-CONVENTIONS.md)。本文件只写本仓边界，不复制全局规范或合同正文。
+
+## 1. 本仓定位与唯一权威
+
+- catalog ID：`std-data`；父级：根；角色：stdlib；状态：active。
+- 职责/本仓拥有：JSON、CSV、TOML 与 GFM 数据交换；唯一模块源码
+- 本仓不拥有：CLI 语法/运行时、Bundle 打包实现、其它 stdlib 模块的算法或序列化
+- 权威输入/合同：真实 CLI `MARQDO_BIN` + 显式 `MARQDO_STDLIB_DIR` Bundle 的公开模块接口；根 Bundle 生产者
+
+## 2. 必做 / 禁止
+
+| 必做 | 禁止 |
+| --- | --- |
+| 只在本仓职责内修改，先开本仓工单 | 实现其它仓库功能，复制 parser/实现/合同 |
+| 用真实 CLI/制品与独立期望测试 | mock、字符串检查或原型冒充真实验收/PASS |
+| 依赖使用固定 SHA/摘要与显式输入 | 依赖父仓 checkout、兄弟仓相对路径、浮动分支 |
+| 未运行写 `UNVERIFIED` | 伪造 entry/版本/CI 徽章/gitlink/发布资产 |
+| 记录 SHA、制品摘要、平台、命令、退出码 | 提交密钥、凭证、构建产物或本地绝对路径 |
+| 跨仓变更走 C2 → B2 → A2 晋升 | 自动 tag/release/合并，或直接改父仓/兄弟仓 |
+
+- 不新增第二 catalog/manifest/lock/版本表/发布流程；不为单功能拆仓或建空壳仓。
+- 不在本仓登记其它仓库后代路径；治理树最多两级 gitlink。
+
+## 3. 构建、测试与证据
+
+- CI/验收入口：`scripts/test.sh`（非交互、失败非零、不打印秘密、只写声明输出；构建与发布权限分离）。
+- 输入与依赖：真实 CLI `MARQDO_BIN` + 显式 `MARQDO_STDLIB_DIR` Bundle 的公开模块接口；根 Bundle 生产者
+- 交付：唯一模块源码 + 断言 + 确定性源码归档/证据（不强制二进制）
+- 证据：候选 SHA、依赖/制品 SHA-256、平台/工具链、命令与退出码、日志位置、测试范围；FAIL/UNVERIFIED 不得写成 PASS。
+
+## 4. 工单路由
+
+- 语言/模块加载/Bundle 协议 → `marqdo-cli`；Bundle 装配/路径 → 根 Bundle 生产者；模块语义 → 本仓。
+- 模块边界按迁移台账；不复制其它 stdlib 的算法或序列化实现。

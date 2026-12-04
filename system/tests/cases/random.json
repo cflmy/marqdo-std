@@ -1,0 +1,38 @@
+{
+  "schema": "marqdo.stdlib-test-case",
+  "schema_version": 1,
+  "name": "random",
+  "file": "random.mq.md",
+  "require_module": "random.mq.md",
+  "args": [
+    "--allow-random"
+  ],
+  "stdin": "",
+  "env": {},
+  "expected_stdout": "",
+  "expected_terminal": {
+    "items": [
+      {
+        "type": "bool",
+        "value": true
+      },
+      {
+        "decimal": "16",
+        "type": "int"
+      },
+      {
+        "type": "bool",
+        "value": true
+      },
+      {
+        "type": "bool",
+        "value": true
+      },
+      {
+        "type": "bool",
+        "value": true
+      }
+    ],
+    "type": "list"
+  }
+}

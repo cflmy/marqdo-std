@@ -1,0 +1,78 @@
+{
+  "schema": "marqdo.stdlib-test-case",
+  "schema_version": 1,
+  "name": "json",
+  "file": "json.mq.md",
+  "require_module": "data/json.mq.md",
+  "args": [],
+  "stdin": "",
+  "env": {},
+  "expected_stdout": "",
+  "expected_terminal": {
+    "items": [
+      {
+        "type": "bool",
+        "value": true
+      },
+      {
+        "decimal": "1",
+        "type": "int"
+      },
+      {
+        "type": "text",
+        "value": "说\"好"
+      },
+      {
+        "type": "text",
+        "value": "[1, 2.5, -300.0, 0.4, {\"a\": 1.0}, \"x\"]"
+      },
+      {
+        "type": "bool",
+        "value": false
+      },
+      {
+        "type": "text",
+        "value": "json.invalid_array"
+      },
+      {
+        "type": "text",
+        "value": "json.trailing"
+      },
+      {
+        "type": "bool",
+        "value": false
+      },
+      {
+        "type": "text",
+        "value": "json.depth"
+      },
+      {
+        "type": "bool",
+        "value": true
+      },
+      {
+        "items": [
+          {
+            "decimal": "1",
+            "type": "int"
+          },
+          {
+            "decimal": "2",
+            "type": "int"
+          },
+          {
+            "items": [
+              {
+                "decimal": "3",
+                "type": "int"
+              }
+            ],
+            "type": "list"
+          }
+        ],
+        "type": "list"
+      }
+    ],
+    "type": "list"
+  }
+}

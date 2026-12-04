@@ -1,0 +1,36 @@
+{
+  "schema": "marqdo.stdlib-test-case",
+  "schema_version": 1,
+  "name": "format",
+  "file": "format.mq.md",
+  "require_module": "format.mq.md",
+  "args": [],
+  "stdin": "",
+  "env": {},
+  "expected_stdout": "",
+  "expected_terminal": {
+    "items": [
+      {
+        "decimal": "3",
+        "type": "int"
+      },
+      {
+        "type": "text",
+        "value": "[\"文本\", 2, 1.5]"
+      },
+      {
+        "type": "text",
+        "value": "{a: 1}"
+      },
+      {
+        "type": "text",
+        "value": "[\"a\", 2]"
+      },
+      {
+        "type": "text",
+        "value": "None"
+      }
+    ],
+    "type": "list"
+  }
+}

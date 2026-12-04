@@ -1,0 +1,28 @@
+{
+  "schema": "marqdo.stdlib-test-case",
+  "schema_version": 1,
+  "name": "clock",
+  "file": "clock.mq.md",
+  "require_module": "clock.mq.md",
+  "args": [],
+  "stdin": "",
+  "env": {},
+  "expected_stdout": "",
+  "expected_terminal": {
+    "items": [
+      {
+        "type": "bool",
+        "value": true
+      },
+      {
+        "type": "text",
+        "value": "Int"
+      },
+      {
+        "type": "bool",
+        "value": true
+      }
+    ],
+    "type": "list"
+  }
+}

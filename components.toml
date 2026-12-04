@@ -1,0 +1,106 @@
+# 本仓只登记直接子组件。Gitlink 是提交身份唯一权威，.gitmodules 是权威远端唯一记录。
+
+[[component]]
+id = "std-core"
+path = "core"
+kind = "stdlib"
+state = "planned"
+owner = "cflmy"
+scope = "Result 与基础数值"
+requires = ["cli"]
+checks_with = []
+release = "base"
+
+[[component]]
+id = "std-collections"
+path = "collections"
+kind = "stdlib"
+state = "active"
+owner = "cflmy"
+scope = "List、Map 和 Table 值操作"
+requires = ["cli"]
+checks_with = ["std-data"]
+release = "base"
+entry = "scripts/test.sh"
+
+[[component]]
+id = "std-text"
+path = "text"
+kind = "stdlib"
+state = "active"
+owner = "cflmy"
+scope = "Unicode 文本、字节值与 UTF-8"
+requires = ["cli"]
+checks_with = []
+release = "base"
+entry = "scripts/test.sh"
+
+[[component]]
+id = "std-encoding"
+path = "encoding"
+kind = "stdlib"
+state = "planned"
+owner = "cflmy"
+scope = "Base64、Base32 和 Hex"
+requires = ["cli", "std-core", "std-text"]
+checks_with = []
+release = "base"
+
+[[component]]
+id = "std-data"
+path = "data"
+kind = "stdlib"
+state = "active"
+owner = "cflmy"
+scope = "JSON、CSV、TOML 与 GFM 数据转换"
+requires = ["cli"]
+checks_with = ["std-collections"]
+release = "base"
+entry = "scripts/test.sh"
+
+[[component]]
+id = "std-io"
+path = "io"
+kind = "stdlib"
+state = "active"
+owner = "cflmy"
+scope = "Console、Stream、格式化和官方 print 别名"
+requires = ["cli"]
+checks_with = []
+release = "base"
+entry = "scripts/test.sh"
+
+[[component]]
+id = "std-fs"
+path = "fs"
+kind = "stdlib"
+state = "active"
+owner = "cflmy"
+scope = "文件、目录与路径"
+requires = ["cli"]
+checks_with = []
+release = "base"
+entry = "scripts/test.sh"
+
+[[component]]
+id = "std-system"
+path = "system"
+kind = "stdlib"
+state = "active"
+owner = "cflmy"
+scope = "时钟、UTC、环境、进程与随机"
+requires = ["cli"]
+checks_with = []
+release = "base"
+entry = "scripts/test.sh"
+
+[[component]]
+id = "std-net"
+path = "net"
+kind = "stdlib"
+state = "planned"
+owner = "cflmy"
+scope = "TCP、UDP、TLS 和网络字节流"
+requires = ["cli", "std-io", "std-system"]
+checks_with = []
+release = "base"
