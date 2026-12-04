@@ -94,16 +94,20 @@
     {
       "kind": "governed-workflow",
       "path": ".github/workflows/release.yml"
+    },
+    {
+      "kind": "governed-workflow",
+      "path": ".github/workflows/stdlib-release.yml"
     }
   ],
-  "projected_tree_digest": "sha256:3d60c60cc96c982368d0b45708f960ca1657a882901cb1cfabdb104336194e89",
-  "projection_policy_digest": "sha256:28ebe15dd554e45b224ddd4972a42daa97f2711c86c093efc59c9bc7dfbc2d52",
+  "projected_tree_digest": "sha256:65162ce64adc4c9e9ec87992bf0c19d67ec00664361e3d4c23a52bb1fff83231",
+  "projection_policy_digest": "sha256:54447e3d4a8ea3ccc88846f0ea05b3936f2b0845df4e39efeb4587d59aaaf115",
   "public_repository": "marqdo-std",
   "schema": "marqdo.public-source-map",
   "schema_version": 1,
   "source": {
     "domain_sha": "39226a99505a66950068fcee93be1536b39c95fb",
-    "root_sha": "a3034d643b2074a67d88ffd7418090e19835f1f9"
+    "root_sha": "bf477bc65d0ebee79768deaf1acf1fb9a961b03f"
   },
   "transforms": [
     {
