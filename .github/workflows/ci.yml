@@ -15,7 +15,7 @@ permissions:
 
 jobs:
   candidate:
-    uses: cflmy/marqdo/.github/workflows/candidate.yml@8e3de4a598ab4719fb0aba8f0a391338a2819c01
+    uses: cflmy/marqdo/.github/workflows/candidate.yml@9a4546fc603fb2fb5b782e25330ac13967b46e77
     with:
-      root_ref: 8e3de4a598ab4719fb0aba8f0a391338a2819c01
+      root_ref: 9a4546fc603fb2fb5b782e25330ac13967b46e77
       component: all
