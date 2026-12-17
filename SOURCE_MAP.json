@@ -100,14 +100,14 @@
       "path": ".github/workflows/stdlib-release.yml"
     }
   ],
-  "projected_tree_digest": "sha256:cc750047e7fc50a30139a99563756f9482f156fe7510d899f97a83233800c2f5",
+  "projected_tree_digest": "sha256:832d7324b1db2b4a81763558f12961f215542384cb87d7dd95f188f2e2b1d5bc",
   "projection_policy_digest": "sha256:ecc8cb290ba975e07a5864f341dafdc6a352f6bf2e120a63b6e1d2c1b16360ca",
   "public_repository": "marqdo-std",
   "schema": "marqdo.public-source-map",
   "schema_version": 1,
   "source": {
     "domain_sha": "4b247f9fbb0e4a7b377ff3a3087829650f05e65b",
-    "root_sha": "05eacf9e50cc357b466ad6a1659a6299ab700fb0"
+    "root_sha": "9c94030cc186bccb101d82761ad1d2d5fd21e3a4"
   },
   "transforms": [
     {
