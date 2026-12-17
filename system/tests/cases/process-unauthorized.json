@@ -1,0 +1,16 @@
+{
+  "schema": "marqdo.stdlib-test-case",
+  "schema_version": 1,
+  "name": "process-unauthorized",
+  "file": "process-unauthorized.mq.md",
+  "require_module": "process.mq.md",
+  "args": [],
+  "stdin": "",
+  "expected_stdout": "",
+  "expected_run_status": "error",
+  "expected_cli_exit": 1,
+  "expected_error": {
+    "code": "permission.denied",
+    "message": "process `/bin/echo` was not granted"
+  }
+}

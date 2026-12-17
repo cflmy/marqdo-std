@@ -1,0 +1,20 @@
+{
+  "schema": "marqdo.stdlib-test-case",
+  "schema_version": 1,
+  "name": "process-task",
+  "file": "process-task.mq.md",
+  "require_module": "process.mq.md",
+  "args": ["--allow-process", "/bin/sh"],
+  "stdin": "",
+  "expected_stdout": "",
+  "expected_terminal": {
+    "type": "list",
+    "items": [
+      {"type": "bool", "value": true},
+      {"type": "bool", "value": true},
+      {"type": "int", "decimal": "6"},
+      {"type": "text", "value": "task"},
+      {"type": "bool", "value": true}
+    ]
+  }
+}

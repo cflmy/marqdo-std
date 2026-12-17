@@ -1,0 +1,48 @@
+{
+  "schema": "marqdo.stdlib-test-case",
+  "schema_version": 1,
+  "name": "json-safe",
+  "file": "json-safe.mq.md",
+  "require_module": "data/json.mq.md",
+  "args": ["--mode", "pure"],
+  "stdin": "",
+  "env": {},
+  "expected_stdout": "",
+  "expected_terminal": {
+    "entries": {
+      "严格默认保真": {
+        "type": "bool",
+        "value": true
+      },
+      "字符串保真": {
+        "type": "bool",
+        "value": true
+      },
+      "安全上界": {
+        "type": "bool",
+        "value": true
+      },
+      "安全下界": {
+        "type": "bool",
+        "value": true
+      },
+      "安全拒绝超大码": {
+        "type": "text",
+        "value": "json.unsafe_integer"
+      },
+      "安全超上界码": {
+        "type": "text",
+        "value": "json.unsafe_integer"
+      },
+      "安全超下界码": {
+        "type": "text",
+        "value": "json.unsafe_integer"
+      },
+      "普通保真": {
+        "type": "bool",
+        "value": true
+      }
+    },
+    "type": "map"
+  }
+}

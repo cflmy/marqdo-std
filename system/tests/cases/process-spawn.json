@@ -1,0 +1,36 @@
+{
+  "schema": "marqdo.stdlib-test-case",
+  "schema_version": 1,
+  "require_module": "process.mq.md",
+  "stdin": "",
+  "expected_stdout": "",
+  "name": "process-spawn",
+  "file": "process-spawn.mq.md",
+  "args": [
+    "--allow-process",
+    "/nonexistent/marqdo-probe",
+    "--allow-process",
+    "/"
+  ],
+  "expected_terminal": {
+    "type": "list",
+    "items": [
+      {
+        "type": "bool",
+        "value": false
+      },
+      {
+        "type": "text",
+        "value": "process.not_found"
+      },
+      {
+        "type": "bool",
+        "value": false
+      },
+      {
+        "type": "text",
+        "value": "process.permission_denied"
+      }
+    ]
+  }
+}

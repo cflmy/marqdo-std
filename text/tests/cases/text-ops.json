@@ -1,0 +1,215 @@
+{
+  "schema": "marqdo.stdlib-test-case",
+  "schema_version": 1,
+  "name": "text-ops",
+  "file": "text-ops.mq.md",
+  "require_module": "text.mq.md",
+  "args": ["--mode", "pure"],
+  "stdin": "",
+  "env": {},
+  "expected_stdout": "",
+  "expected_terminal": {
+    "entries": {
+      "分割": {
+        "items": [
+          {
+            "items": [
+              {
+                "type": "text",
+                "value": "甲"
+              },
+              {
+                "type": "text",
+                "value": "乙"
+              },
+              {
+                "type": "text",
+                "value": ""
+              },
+              {
+                "type": "text",
+                "value": "丙"
+              }
+            ],
+            "type": "list"
+          },
+          {
+            "items": [
+              {
+                "type": "text",
+                "value": "a"
+              },
+              {
+                "type": "text",
+                "value": "b"
+              },
+              {
+                "type": "text",
+                "value": "c"
+              }
+            ],
+            "type": "list"
+          },
+          {
+            "type": "text",
+            "value": "text.empty_separator"
+          }
+        ],
+        "type": "list"
+      },
+      "前缀": {
+        "items": [
+          {
+            "type": "bool",
+            "value": true
+          },
+          {
+            "type": "bool",
+            "value": false
+          }
+        ],
+        "type": "list"
+      },
+      "包含": {
+        "items": [
+          {
+            "type": "bool",
+            "value": true
+          },
+          {
+            "type": "bool",
+            "value": true
+          },
+          {
+            "type": "bool",
+            "value": false
+          }
+        ],
+        "type": "list"
+      },
+      "去空": {
+        "type": "text",
+        "value": "你好世界"
+      },
+      "后缀": {
+        "items": [
+          {
+            "type": "bool",
+            "value": true
+          },
+          {
+            "type": "bool",
+            "value": false
+          }
+        ],
+        "type": "list"
+      },
+      "填充": {
+        "items": [
+          {
+            "type": "text",
+            "value": "...x"
+          },
+          {
+            "type": "text",
+            "value": "·中··"
+          },
+          {
+            "type": "text",
+            "value": "😀ab"
+          },
+          {
+            "type": "text",
+            "value": "hello"
+          },
+          {
+            "type": "text",
+            "value": "text.empty_fill"
+          },
+          {
+            "type": "text",
+            "value": "text.invalid_align"
+          }
+        ],
+        "type": "list"
+      },
+      "大写": {
+        "items": [
+          {
+            "type": "text",
+            "value": "AB"
+          },
+          {
+            "type": "text",
+            "value": "SSÉ中"
+          }
+        ],
+        "type": "list"
+      },
+      "小写": {
+        "items": [
+          {
+            "type": "text",
+            "value": "ab"
+          },
+          {
+            "type": "text",
+            "value": "é中"
+          }
+        ],
+        "type": "list"
+      },
+      "替换": {
+        "items": [
+          {
+            "type": "text",
+            "value": "a_a_a"
+          },
+          {
+            "type": "text",
+            "value": "字-字-字"
+          },
+          {
+            "type": "text",
+            "value": "a-a"
+          },
+          {
+            "type": "text",
+            "value": "text.empty_pattern"
+          },
+          {
+            "type": "text",
+            "value": "text.invalid_count"
+          }
+        ],
+        "type": "list"
+      },
+      "连接": {
+        "type": "text",
+        "value": "a-中-3"
+      },
+      "重复": {
+        "items": [
+          {
+            "type": "text",
+            "value": "ababab"
+          },
+          {
+            "type": "text",
+            "value": "😀😀"
+          },
+          {
+            "type": "text",
+            "value": "text.invalid_count"
+          },
+          {
+            "type": "text",
+            "value": "text.repeat_too_large"
+          }
+        ],
+        "type": "list"
+      }
+    },
+    "type": "map"
+  }
+}

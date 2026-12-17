@@ -1,0 +1,36 @@
+{
+  "schema": "marqdo.stdlib-test-case",
+  "schema_version": 1,
+  "require_module": "process.mq.md",
+  "stdin": "",
+  "expected_stdout": "",
+  "name": "process-timeout",
+  "file": "process-timeout.mq.md",
+  "args": [
+    "--allow-process",
+    "/bin/sh"
+  ],
+  "expected_terminal": {
+    "type": "list",
+    "items": [
+      {
+        "type": "bool",
+        "value": true
+      },
+      {
+        "type": "none"
+      },
+      {
+        "type": "text",
+        "value": "timed_out"
+      },
+      {
+        "type": "bool",
+        "value": true
+      },
+      {
+        "type": "none"
+      }
+    ]
+  }
+}

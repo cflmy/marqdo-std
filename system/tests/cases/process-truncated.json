@@ -1,0 +1,78 @@
+{
+  "schema": "marqdo.stdlib-test-case",
+  "schema_version": 1,
+  "require_module": "process.mq.md",
+  "stdin": "",
+  "expected_stdout": "",
+  "name": "process-truncated",
+  "file": "process-truncated.mq.md",
+  "args": [
+    "--allow-process",
+    "/bin/sh"
+  ],
+  "expected_terminal": {
+    "type": "list",
+    "items": [
+      {
+        "type": "bool",
+        "value": true
+      },
+      {
+        "type": "int",
+        "decimal": "0"
+      },
+      {
+        "type": "text",
+        "value": "exited"
+      },
+      {
+        "type": "bool",
+        "value": false
+      },
+      {
+        "type": "bool",
+        "value": true
+      },
+      {
+        "type": "bool",
+        "value": false
+      },
+      {
+        "type": "int",
+        "decimal": "1024"
+      },
+      {
+        "type": "int",
+        "decimal": "0"
+      },
+      {
+        "type": "bool",
+        "value": true
+      },
+      {
+        "type": "int",
+        "decimal": "0"
+      },
+      {
+        "type": "text",
+        "value": "exited"
+      },
+      {
+        "type": "bool",
+        "value": false
+      },
+      {
+        "type": "bool",
+        "value": true
+      },
+      {
+        "type": "int",
+        "decimal": "0"
+      },
+      {
+        "type": "int",
+        "decimal": "1024"
+      }
+    ]
+  }
+}

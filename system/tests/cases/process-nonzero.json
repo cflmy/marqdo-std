@@ -1,0 +1,45 @@
+{
+  "schema": "marqdo.stdlib-test-case",
+  "schema_version": 1,
+  "require_module": "process.mq.md",
+  "stdin": "",
+  "expected_stdout": "",
+  "name": "process-nonzero",
+  "file": "process-nonzero.mq.md",
+  "args": [
+    "--allow-process",
+    "/bin/sh"
+  ],
+  "expected_terminal": {
+    "type": "list",
+    "items": [
+      {
+        "type": "bool",
+        "value": true
+      },
+      {
+        "type": "int",
+        "decimal": "7"
+      },
+      {
+        "type": "text",
+        "value": "exited"
+      },
+      {
+        "type": "bool",
+        "value": false
+      },
+      {
+        "type": "none"
+      },
+      {
+        "type": "text",
+        "value": ""
+      },
+      {
+        "type": "text",
+        "value": "err"
+      }
+    ]
+  }
+}

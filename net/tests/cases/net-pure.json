@@ -1,0 +1,48 @@
+{
+  "schema": "marqdo.stdlib-test-case",
+  "schema_version": 1,
+  "name": "net-pure",
+  "file": "net-pure.mq.md",
+  "require_module": "net.mq.md",
+  "args": ["--mode", "pure"],
+  "stdin": "",
+  "env": {},
+  "expected_stdout": "",
+  "expected_terminal": {
+    "entries": {
+      "主机": {
+        "type": "text",
+        "value": "127.0.0.1"
+      },
+      "坏上限码": {
+        "type": "text",
+        "value": "net.invalid_limit"
+      },
+      "坏传输码": {
+        "type": "text",
+        "value": "net.invalid_transport"
+      },
+      "坏字节码": {
+        "type": "text",
+        "value": "net.invalid_bytes"
+      },
+      "坏端口码": {
+        "type": "text",
+        "value": "net.invalid_endpoint"
+      },
+      "带协议码": {
+        "type": "text",
+        "value": "net.invalid_endpoint"
+      },
+      "带路径码": {
+        "type": "text",
+        "value": "net.invalid_endpoint"
+      },
+      "端口": {
+        "decimal": "8080",
+        "type": "int"
+      }
+    },
+    "type": "map"
+  }
+}

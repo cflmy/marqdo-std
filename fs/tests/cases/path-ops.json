@@ -1,0 +1,68 @@
+{
+  "schema": "marqdo.stdlib-test-case",
+  "schema_version": 1,
+  "name": "path-ops",
+  "file": "path-ops.mq.md",
+  "require_module": "path.mq.md",
+  "args": ["--mode", "pure"],
+  "stdin": "",
+  "env": {},
+  "expected_stdout": "",
+  "expected_terminal": {
+    "entries": {
+      "主名1": {
+        "type": "text",
+        "value": "archive.tar"
+      },
+      "主名隐": {
+        "type": "text",
+        "value": ".gitignore"
+      },
+      "去扩": {
+        "type": "text",
+        "value": "dir/a"
+      },
+      "拼相对": {
+        "type": "text",
+        "value": "dir/f.txt"
+      },
+      "拼绝对覆盖": {
+        "type": "text",
+        "value": "/etc/hosts"
+      },
+      "换扩1": {
+        "type": "text",
+        "value": "dir/a.md"
+      },
+      "换扩带点": {
+        "type": "text",
+        "value": "/a/b.json"
+      },
+      "换扩无名码": {
+        "type": "text",
+        "value": "path.no_file_name"
+      },
+      "换扩隐藏": {
+        "type": "text",
+        "value": "dir/.env.bak"
+      },
+      "相同": {
+        "type": "text",
+        "value": "."
+      },
+      "相对1": {
+        "type": "text",
+        "value": "../../d/e.txt"
+      },
+      "相对坏基码": {
+        "type": "text",
+        "value": "path.unresolvable_base"
+      },
+      "相对混用码": {
+        "type": "text",
+        "value": "path.mixed_kind"
+      }
+    },
+    "type": "map"
+  }
+}

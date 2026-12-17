@@ -1,0 +1,136 @@
+{
+  "schema": "marqdo.stdlib-test-case",
+  "schema_version": 1,
+  "name": "encoding",
+  "file": "encoding.mq.md",
+  "require_module": "encoding.mq.md",
+  "args": ["--mode", "pure"],
+  "stdin": "",
+  "env": {},
+  "expected_stdout": "",
+  "expected_terminal": {
+    "entries": {
+      "b32坏填充码": {
+        "items": [
+          {
+            "type": "text",
+            "value": "encoding.invalid_padding"
+          },
+          {
+            "type": "text",
+            "value": "encoding.invalid_padding"
+          }
+        ],
+        "type": "list"
+      },
+      "b32文本": {
+        "type": "text",
+        "value": "NBSWY3DP"
+      },
+      "b32文本回": {
+        "type": "text",
+        "value": "hello"
+      },
+      "b32解回": {
+        "items": [
+          {
+            "decimal": "0",
+            "type": "int"
+          },
+          {
+            "decimal": "255",
+            "type": "int"
+          },
+          {
+            "decimal": "128",
+            "type": "int"
+          }
+        ],
+        "type": "list"
+      },
+      "b64二进制": {
+        "type": "text",
+        "value": "AP+A"
+      },
+      "b64坏填充码": {
+        "type": "text",
+        "value": "encoding.invalid_padding"
+      },
+      "b64坏长度码": {
+        "type": "text",
+        "value": "encoding.invalid_length"
+      },
+      "b64文本": {
+        "type": "text",
+        "value": "aGVsbG8="
+      },
+      "b64文本回": {
+        "type": "text",
+        "value": "hello"
+      },
+      "b64解回": {
+        "items": [
+          {
+            "decimal": "0",
+            "type": "int"
+          },
+          {
+            "decimal": "255",
+            "type": "int"
+          },
+          {
+            "decimal": "128",
+            "type": "int"
+          }
+        ],
+        "type": "list"
+      },
+      "b64非UTF8码": {
+        "type": "text",
+        "value": "utf8.invalid_lead"
+      },
+      "b64非零填充码": {
+        "type": "text",
+        "value": "encoding.invalid_padding"
+      },
+      "hex二进制": {
+        "type": "text",
+        "value": "00ff80"
+      },
+      "hex坏字码": {
+        "type": "text",
+        "value": "encoding.invalid_char"
+      },
+      "hex奇数码": {
+        "type": "text",
+        "value": "encoding.invalid_length"
+      },
+      "hex文本": {
+        "type": "text",
+        "value": "6869"
+      },
+      "hex文本回": {
+        "type": "text",
+        "value": "hi"
+      },
+      "hex解回": {
+        "items": [
+          {
+            "decimal": "0",
+            "type": "int"
+          },
+          {
+            "decimal": "255",
+            "type": "int"
+          },
+          {
+            "decimal": "128",
+            "type": "int"
+          }
+        ],
+        "type": "list"
+      }
+    },
+    "type": "map"
+  }
+}

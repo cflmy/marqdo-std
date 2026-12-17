@@ -10,9 +10,11 @@ Inputs are explicit and never discovered from sibling checkouts:
 
 Each ``tests/cases/*.json`` file pins one self-test: the source file, stdin, CLI
 flags, environment, the expected bundle module path and the expected observation
-terminal value / stdout. The expected values are the baseline captured from the
-pre-migration CLI Bundle; a change is a public behaviour change and must be
-reviewed as one.
+terminal state, value or error, stdout and CLI exit code. A failed run
+(``expected_run_status: "error"``) pins the terminal error code/message instead
+of a return value. The expected values are the baseline captured from the
+pre-migration CLI Bundle and the candidate CLI/Bundle; a change is a public
+behaviour change and must be reviewed as one.
 
 Usage: scripts/test.sh [CASE_NAME...]
 """
@@ -63,6 +65,17 @@ def _channel_text(events: list[dict], channel: str) -> str:
 
 def _run_case(case: dict, case_path: Path, binary: str, bundle: Path) -> None:
     name = case["name"]
+    expected_run_status = case.get("expected_run_status", "ok")
+    expected_cli_exit = case.get("expected_cli_exit", 0)
+    terminal_kinds = {
+        "ok": "run.completed",
+        "error": "run.failed",
+        "rejected": "run.rejected",
+    }
+    if expected_run_status not in terminal_kinds:
+        raise CaseError(
+            f"{name}: unsupported expected_run_status {expected_run_status!r}"
+        )
     module = case.get("require_module")
     if module and not (bundle / module).is_file():
         raise CaseError(f"{name}: Bundle {bundle} does not install {module}")
@@ -93,35 +106,61 @@ def _run_case(case: dict, case_path: Path, binary: str, bundle: Path) -> None:
         input=case.get("stdin", "").encode(),
         capture_output=True,
     )
-    if result.returncode != 0:
+    if result.returncode != expected_cli_exit:
         raise CaseError(
-            f"{name}: CLI exited {result.returncode}\nstderr:\n"
+            f"{name}: CLI exited {result.returncode}, expected {expected_cli_exit}\n"
+            f"stderr:\n"
             f"{result.stderr.decode(errors='replace')}"
         )
     try:
         report = json.loads(result.stdout)
     except json.JSONDecodeError as error:
         raise CaseError(f"{name}: CLI did not emit a JSON report: {error}") from error
-    if report.get("run", {}).get("status") != "ok":
-        raise CaseError(f"{name}: run status is not ok: {report.get('run')}")
-    events = report.get("events") or []
-    if not events or events[-1].get("kind") not in (
-        "run.completed",
-        "run.failed",
-        "run.rejected",
-    ):
-        raise CaseError(f"{name}: report has no terminal event")
-    terminal = events[-1]["payload"]
-    if terminal.get("status") != "ok":
-        raise CaseError(f"{name}: terminal status is not ok: {terminal.get('status')}")
-    actual_value = terminal.get("value")
-    expected_value = _substitute(case["expected_terminal"], version)
-    if actual_value != expected_value:
+    actual_run_status = report.get("run", {}).get("status")
+    if actual_run_status != expected_run_status:
         raise CaseError(
-            f"{name}: terminal value changed\nexpected: "
-            f"{json.dumps(expected_value, ensure_ascii=False, sort_keys=True)}\n"
-            f"actual:   {json.dumps(actual_value, ensure_ascii=False, sort_keys=True)}"
+            f"{name}: run status is {actual_run_status!r}, expected "
+            f"{expected_run_status!r}: {report.get('run')}"
         )
+    events = report.get("events") or []
+    if not events or events[-1].get("kind") != terminal_kinds[expected_run_status]:
+        raise CaseError(
+            f"{name}: report terminal is not "
+            f"{terminal_kinds[expected_run_status]}: "
+            f"{events[-1].get('kind') if events else None}"
+        )
+    terminal = events[-1]["payload"]
+    if terminal.get("status") != expected_run_status:
+        raise CaseError(
+            f"{name}: terminal status is {terminal.get('status')!r}, expected "
+            f"{expected_run_status!r}"
+        )
+    if expected_run_status == "ok":
+        actual_value = terminal.get("value")
+        expected_value = _substitute(case["expected_terminal"], version)
+        if actual_value != expected_value:
+            raise CaseError(
+                f"{name}: terminal value changed\nexpected: "
+                f"{json.dumps(expected_value, ensure_ascii=False, sort_keys=True)}\n"
+                f"actual:   {json.dumps(actual_value, ensure_ascii=False, sort_keys=True)}"
+            )
+    else:
+        expected_error = case.get("expected_error")
+        if not isinstance(expected_error, dict) or not expected_error:
+            raise CaseError(f"{name}: failed cases must pin expected_error")
+        actual_error = terminal.get("error")
+        if not isinstance(actual_error, dict):
+            raise CaseError(f"{name}: terminal has no error object: {terminal}")
+        for key, expected in expected_error.items():
+            if key not in actual_error:
+                raise CaseError(f"{name}: terminal error has no {key!r}")
+            if actual_error[key] != expected:
+                raise CaseError(
+                    f"{name}: terminal error {key!r} changed\nexpected: "
+                    f"{json.dumps(expected, ensure_ascii=False, sort_keys=True)}\n"
+                    f"actual:   "
+                    f"{json.dumps(actual_error[key], ensure_ascii=False, sort_keys=True)}"
+                )
     expected_stdout = case.get("expected_stdout", "")
     actual_stdout = _channel_text(events, "stdout.chunk")
     if actual_stdout != expected_stdout:

@@ -22,8 +22,8 @@
         "value": true
       },
       {
-        "decimal": "0",
-        "type": "int"
+        "type": "int",
+        "decimal": "0"
       },
       {
         "type": "text",

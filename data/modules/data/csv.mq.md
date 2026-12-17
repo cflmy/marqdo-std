@@ -352,3 +352,216 @@
 
 `end`
 `return 结果`
+
+## 校验表头
+
+`params(表头)`
+
+校验表头列表非空、列名均为非空文本且无重复列名。
+
+`if 类型(表头) != "List"`
+
+`return 失败("csv.invalid_header", "表头必须是文本列表")`
+
+`end`
+`if 长度(表头) == 0`
+
+`return 失败("csv.empty_header", "表头不能为空")`
+
+`end`
+**已见 = {}**
+
+**下标 = 0**
+
+`while 下标 < 长度(表头)`
+
+**列名 = 表头[下标]**
+
+`if 类型(列名) != "Text" or 列名 == ""`
+
+`return {ok: false, code: "csv.empty_header", message: "第 " + 文本(下标 + 1) + " 列表头不能为空", column_index: 下标, headers: 表头}`
+
+`end`
+`if map.has(已见, 列名)`
+
+`return {ok: false, code: "csv.duplicate_header", message: "表头存在重复列名: " + 列名, column: 列名, column_index: 下标, headers: 表头}`
+
+`end`
+**已见 = map.set(已见, 列名, true)**
+
+**下标 = 下标 + 1**
+
+`end`
+`return 成功(表头)`
+
+## 解析记录
+
+`params(内容, 选项 = None)`
+
+把带首行表头的 CSV 文本解析为 {headers: List<Text>, records: List<Map>}。
+空输入返回空表头与空记录列表。默认严格检查行宽并拒绝重复列名，失败时保留原始行
+供调用方修正；若需兼容旧版短行补空串与长行截断，可显式传入选项 {strict: false}。
+
+**严格行宽 = true**
+
+`if 选项 != None`
+
+`if 类型(选项) != "Map"`
+
+`return 失败("csv.invalid_options", "选项必须是 Map 或 None")`
+
+`end`
+`if map.has(选项, "strict")`
+
+**严值 = map.get(选项, "strict")**
+
+`if 类型(严值) != "Bool"`
+
+`return 失败("csv.invalid_options", "选项 strict 必须是 Bool")`
+
+`end`
+**严格行宽 = 严值**
+
+`end`
+`end`
+**已解析 = 解析(内容)**
+
+`if not 已解析.ok`
+
+`return 已解析`
+
+`end`
+**行表 = 已解析.value**
+
+`if 长度(行表) == 0`
+
+`return 成功({headers: [], records: []})`
+
+`end`
+**表头校验 = 校验表头(行表[0])**
+
+`if not 表头校验.ok`
+
+`return 表头校验`
+
+`end`
+**表头 = 表头校验.value**
+
+**列数 = 长度(表头)**
+
+**记录表 = []**
+
+**行号 = 1**
+
+`while 行号 < 长度(行表)`
+
+**当前行 = 行表[行号]**
+
+`if 严格行宽 and 长度(当前行) != 列数`
+
+`return {ok: false, code: "csv.row_width_mismatch", message: "第 " + 文本(行号 + 1) + " 行列数与表头不一致（期望 " + 文本(列数) + "，实际 " + 文本(长度(当前行)) + "）；如需短行补空串与长行截断请显式传入 {strict: false}", row_index: 行号, expected: 列数, actual: 长度(当前行), raw_row: 当前行, headers: 表头}`
+
+`end`
+**记录 = {}**
+
+**列号 = 0**
+
+`while 列号 < 列数`
+
+**值 = ""**
+
+`if 列号 < 长度(当前行)`
+
+**值 = 当前行[列号]**
+
+`end`
+**记录 = map.set(记录, 表头[列号], 值)**
+
+**列号 = 列号 + 1**
+
+`end`
+**记录表 = list.append(记录表, 记录)**
+
+**行号 = 行号 + 1**
+
+`end`
+`return 成功({headers: 表头, records: 记录表})`
+
+## 格式化记录
+
+`params(表头, 记录列表)`
+
+按显式表头顺序把记录列表格式化为 CSV 文本，避免 map.keys 排序改变列顺序。
+空表头且空记录列表返回空文本；缺失字段或 None 输出为空串。
+
+`if 类型(表头) != "List"`
+
+`return 失败("csv.invalid_header", "表头必须是文本列表")`
+
+`end`
+`if 类型(记录列表) != "List"`
+
+`return 失败("csv.invalid_records", "记录列表必须是 List")`
+
+`end`
+`if 长度(表头) == 0`
+
+`if 长度(记录列表) == 0`
+
+`return 成功("")`
+
+`end`
+`return 失败("csv.empty_header", "非空记录列表需要显式表头")`
+
+`end`
+**表头校验 = 校验表头(表头)**
+
+`if not 表头校验.ok`
+
+`return 表头校验`
+
+`end`
+**行列表 = [表头]**
+
+**行号 = 0**
+
+`while 行号 < 长度(记录列表)`
+
+**记录 = 记录列表[行号]**
+
+`if 类型(记录) != "Map"`
+
+`return {ok: false, code: "csv.invalid_record", message: "第 " + 文本(行号 + 1) + " 条记录必须是 Map", row_index: 行号}`
+
+`end`
+**当前行 = []**
+
+**列号 = 0**
+
+`while 列号 < 长度(表头)`
+
+**列名 = 表头[列号]**
+
+**单元格 = ""**
+
+`if map.has(记录, 列名)`
+
+**原值 = map.get(记录, 列名)**
+
+`if 原值 != None`
+
+**单元格 = 文本(原值)**
+
+`end`
+`end`
+**当前行 = list.append(当前行, 单元格)**
+
+**列号 = 列号 + 1**
+
+`end`
+**行列表 = list.append(行列表, 当前行)**
+
+**行号 = 行号 + 1**
+
+`end`
+`return 成功(格式化(行列表))`

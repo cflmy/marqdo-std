@@ -1,0 +1,93 @@
+{
+  "schema": "marqdo.stdlib-test-case",
+  "schema_version": 1,
+  "name": "core",
+  "file": "core.mq.md",
+  "require_module": "core.mq.md",
+  "args": ["--mode", "pure"],
+  "stdin": "",
+  "env": {},
+  "expected_stdout": "",
+  "expected_terminal": {
+    "entries": {
+      "公倍": {
+        "decimal": "36",
+        "type": "int"
+      },
+      "公约": {
+        "decimal": "6",
+        "type": "int"
+      },
+      "取值": {
+        "decimal": "42",
+        "type": "int"
+      },
+      "坏界码": {
+        "type": "text",
+        "value": "core.invalid_range"
+      },
+      "坏结构码": {
+        "type": "text",
+        "value": "core.invalid_result"
+      },
+      "夹紧": {
+        "decimal": "10",
+        "type": "int"
+      },
+      "幂": {
+        "decimal": "1024",
+        "type": "int"
+      },
+      "成判": {
+        "type": "bool",
+        "value": true
+      },
+      "收集成": {
+        "items": [
+          {
+            "decimal": "1",
+            "type": "int"
+          },
+          {
+            "decimal": "2",
+            "type": "int"
+          },
+          {
+            "decimal": "3",
+            "type": "int"
+          }
+        ],
+        "type": "list"
+      },
+      "收集败码": {
+        "type": "text",
+        "value": "demo.bad"
+      },
+      "符号": {
+        "decimal": "-1",
+        "type": "int"
+      },
+      "绝对": {
+        "decimal": "7",
+        "type": "int"
+      },
+      "负幂码": {
+        "type": "text",
+        "value": "core.negative_exponent"
+      },
+      "败判": {
+        "type": "bool",
+        "value": true
+      },
+      "除零码": {
+        "type": "text",
+        "value": "core.division_by_zero"
+      },
+      "默认": {
+        "decimal": "99",
+        "type": "int"
+      }
+    },
+    "type": "map"
+  }
+}

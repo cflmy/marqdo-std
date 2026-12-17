@@ -1,0 +1,202 @@
+{
+  "schema": "marqdo.stdlib-test-case",
+  "schema_version": 1,
+  "name": "fs-binary",
+  "file": "fs-binary.mq.md",
+  "require_module": "fs/file.mq.md",
+  "args": [
+    "--allow-read",
+    "out-bin",
+    "--allow-read",
+    "out-bin/**",
+    "--allow-write",
+    "out-bin",
+    "--allow-write",
+    "out-bin/**"
+  ],
+  "stdin": "",
+  "env": {},
+  "expected_stdout": "",
+  "expected_terminal": {
+    "entries": {
+      "写长": {
+        "decimal": "3",
+        "type": "int"
+      },
+      "冲突后仍旧": {
+        "type": "text",
+        "value": "old"
+      },
+      "冲突码": {
+        "type": "text",
+        "value": "fs.conflict"
+      },
+      "原文件未损": {
+        "type": "bool",
+        "value": true
+      },
+      "块1": {
+        "entries": {
+          "bytes": {
+            "items": [
+              {
+                "decimal": "255",
+                "type": "int"
+              }
+            ],
+            "type": "list"
+          },
+          "eof": {
+            "type": "bool",
+            "value": false
+          },
+          "next_offset": {
+            "decimal": "2",
+            "type": "int"
+          },
+          "size": {
+            "decimal": "3",
+            "type": "int"
+          }
+        },
+        "type": "map"
+      },
+      "块2": {
+        "entries": {
+          "bytes": {
+            "items": [
+              {
+                "decimal": "128",
+                "type": "int"
+              }
+            ],
+            "type": "list"
+          },
+          "eof": {
+            "type": "bool",
+            "value": true
+          },
+          "next_offset": {
+            "decimal": "3",
+            "type": "int"
+          },
+          "size": {
+            "decimal": "3",
+            "type": "int"
+          }
+        },
+        "type": "map"
+      },
+      "建目录": {
+        "type": "bool",
+        "value": true
+      },
+      "文本失败码": {
+        "type": "text",
+        "value": "utf8.invalid_lead"
+      },
+      "无变更": {
+        "entries": {
+          "changed": {
+            "type": "bool",
+            "value": false
+          },
+          "count": {
+            "decimal": "3",
+            "type": "int"
+          }
+        },
+        "type": "map"
+      },
+      "更新": {
+        "entries": {
+          "changed": {
+            "type": "bool",
+            "value": true
+          },
+          "count": {
+            "decimal": "3",
+            "type": "int"
+          }
+        },
+        "type": "map"
+      },
+      "最新": {
+        "type": "text",
+        "value": "new"
+      },
+      "清理": {
+        "items": [
+          {
+            "type": "bool",
+            "value": true
+          },
+          {
+            "type": "bool",
+            "value": true
+          },
+          {
+            "type": "bool",
+            "value": true
+          }
+        ],
+        "type": "list"
+      },
+      "读回": {
+        "items": [
+          {
+            "decimal": "0",
+            "type": "int"
+          },
+          {
+            "decimal": "255",
+            "type": "int"
+          },
+          {
+            "decimal": "128",
+            "type": "int"
+          }
+        ],
+        "type": "list"
+      },
+      "负偏移码": {
+        "type": "text",
+        "value": "fs.invalid_range"
+      },
+      "越界码": {
+        "type": "text",
+        "value": "fs.offset_out_of_bounds"
+      },
+      "重复创建码": {
+        "type": "text",
+        "value": "fs.conflict"
+      },
+      "重组一致": {
+        "type": "bool",
+        "value": true
+      },
+      "非法字节码": {
+        "type": "text",
+        "value": "fs.invalid_byte"
+      },
+      "首创": {
+        "entries": {
+          "changed": {
+            "type": "bool",
+            "value": true
+          },
+          "count": {
+            "decimal": "3",
+            "type": "int"
+          }
+        },
+        "type": "map"
+      }
+    },
+    "type": "map"
+  },
+  "clean": [
+    "out-bin",
+    "tests/out-bin"
+  ]
+}

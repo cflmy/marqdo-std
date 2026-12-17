@@ -1,0 +1,16 @@
+{
+  "schema": "marqdo.stdlib-test-case",
+  "schema_version": 1,
+  "name": "uuid-unauthorized",
+  "file": "uuid-unauthorized.mq.md",
+  "require_module": "uuid.mq.md",
+  "args": [],
+  "stdin": "",
+  "env": {},
+  "expected_stdout": "",
+  "expected_cli_exit": 1,
+  "expected_run_status": "error",
+  "expected_error": {
+    "code": "permission.denied"
+  }
+}

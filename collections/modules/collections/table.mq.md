@@ -265,3 +265,266 @@
 `end`
 `return 结果`
 
+## 比较族
+
+`params(值)`
+
+返回可用于排序的值类型族：number（Int/Float）或 text（Text）；其余返回空串表示不可排序。
+
+**类别 = 类型(值)**
+
+`if 类别 == "Int" or 类别 == "Float"`
+
+`return "number"`
+
+`end`
+`if 类别 == "Text"`
+
+`return "text"`
+
+`end`
+`return ""`
+
+## 插入有序项
+
+`params(已排序, 项)`
+
+**新列表 = []**
+
+**已插入 = false**
+
+**下标 = 0**
+
+`while 下标 < 长度(已排序)`
+
+**当前 = 已排序[下标]**
+
+`if not 已插入 and 当前 > 项`
+
+**新列表 = list.append(新列表, 项)**
+
+**新列表 = list.append(新列表, 当前)**
+
+**已插入 = true**
+
+`else`
+`if true`
+
+**新列表 = list.append(新列表, 当前)**
+
+`end`
+`end`
+**下标 = 下标 + 1**
+
+`end`
+`if not 已插入`
+
+**新列表 = list.append(新列表, 项)**
+
+`end`
+`return 新列表`
+
+## 排序列表
+
+`params(列表)`
+
+对同类型可比较元素（全为文本或全为数值）执行稳定升序排序，返回 {ok: true, value: List}。
+非列表返回 table.invalid_list，混合类型或不可比较元素返回 table.incomparable_items。
+
+`if 类型(列表) != "List"`
+
+`return {ok: false, code: "table.invalid_list", message: "输入必须是 List"}`
+
+`end`
+`if 长度(列表) == 0`
+
+`return {ok: true, value: []}`
+
+`end`
+**首族 = 比较族(列表[0])**
+
+`if 首族 == ""`
+
+`return {ok: false, code: "table.incomparable_items", message: "列表元素仅支持全为文本或全为数值", index: 0}`
+
+`end`
+**已排序 = []**
+
+**下标 = 0**
+
+`while 下标 < 长度(列表)`
+
+**项 = 列表[下标]**
+
+`if 比较族(项) != 首族`
+
+`return {ok: false, code: "table.incomparable_items", message: "第 " + 文本(下标) + " 项类型与首项不兼容，无法排序", index: 下标}`
+
+`end`
+**已排序 = 插入有序项(已排序, 项)**
+
+**下标 = 下标 + 1**
+
+`end`
+`return {ok: true, value: 已排序}`
+
+## 插入有序记录
+
+`params(已排序, 记录, 字段)`
+
+**新列表 = []**
+
+**已插入 = false**
+
+**下标 = 0**
+
+**目标键 = map.get(记录, 字段)**
+
+`while 下标 < 长度(已排序)`
+
+**当前 = 已排序[下标]**
+
+`if not 已插入 and map.get(当前, 字段) > 目标键`
+
+**新列表 = list.append(新列表, 记录)**
+
+**新列表 = list.append(新列表, 当前)**
+
+**已插入 = true**
+
+`else`
+`if true`
+
+**新列表 = list.append(新列表, 当前)**
+
+`end`
+`end`
+**下标 = 下标 + 1**
+
+`end`
+`if not 已插入`
+
+**新列表 = list.append(新列表, 记录)**
+
+`end`
+`return 新列表`
+
+## 按字段排序
+
+`params(记录列表, 字段)`
+
+按给定字段名对 Map 记录列表执行稳定升序排序，返回 {ok: true, value: List<Map>}。
+所有记录必须包含该字段且字段值同为文本或同为数值；缺字段返回 table.missing_field。
+
+`if 类型(记录列表) != "List"`
+
+`return {ok: false, code: "table.invalid_list", message: "记录列表必须是 List"}`
+
+`end`
+`if 类型(字段) != "Text" or 字段 == ""`
+
+`return {ok: false, code: "table.invalid_field", message: "字段名必须是非空文本"}`
+
+`end`
+`if 长度(记录列表) == 0`
+
+`return {ok: true, value: []}`
+
+`end`
+**首族 = ""**
+
+**已排序 = []**
+
+**下标 = 0**
+
+`while 下标 < 长度(记录列表)`
+
+**记录 = 记录列表[下标]**
+
+`if 类型(记录) != "Map"`
+
+`return {ok: false, code: "table.invalid_record", message: "第 " + 文本(下标) + " 项必须是 Map", index: 下标}`
+
+`end`
+`if not map.has(记录, 字段)`
+
+`return {ok: false, code: "table.missing_field", message: "第 " + 文本(下标) + " 条记录缺少字段: " + 字段, index: 下标, field: 字段}`
+
+`end`
+**当前族 = 比较族(map.get(记录, 字段))**
+
+`if 当前族 == ""`
+
+`return {ok: false, code: "table.incomparable_items", message: "第 " + 文本(下标) + " 条记录的字段值不可排序", index: 下标, field: 字段}`
+
+`end`
+`if 首族 == ""`
+
+**首族 = 当前族**
+
+`else`
+`if 当前族 != 首族`
+
+`return {ok: false, code: "table.incomparable_items", message: "第 " + 文本(下标) + " 条记录的字段类型与首条不一致", index: 下标, field: 字段}`
+
+`end`
+`end`
+**已排序 = 插入有序记录(已排序, 记录, 字段)**
+
+**下标 = 下标 + 1**
+
+`end`
+`return {ok: true, value: 已排序}`
+
+## 切片
+
+`params(列表, 起点, 终点 = None)`
+
+按 0 基半开区间 [起点, 终点) 截取列表（起点、终点须为非负整数且起点不大于终点，超界截断到列表长度）。
+旧版 table.put 的 1 基路径索引需在调用方改写为 0 基坐标。
+
+`if 类型(列表) != "List"`
+
+`return {ok: false, code: "table.invalid_list", message: "输入必须是 List"}`
+
+`end`
+`if 类型(起点) != "Int" or 起点 < 0`
+
+`return {ok: false, code: "table.invalid_index", message: "起点必须是非负整数（0 基索引）"}`
+
+`end`
+**实际终 = 长度(列表)**
+
+`if 终点 != None`
+
+`if 类型(终点) != "Int" or 终点 < 0`
+
+`return {ok: false, code: "table.invalid_index", message: "终点必须是非负整数或 None（0 基索引）"}`
+
+`end`
+**实际终 = 终点**
+
+`end`
+`if 起点 > 实际终`
+
+`return {ok: false, code: "table.invalid_index", message: "起点不能大于终点"}`
+
+`end`
+`if 实际终 > 长度(列表)`
+
+**实际终 = 长度(列表)**
+
+`end`
+**结果 = []**
+
+**下标 = 起点**
+
+`while 下标 < 实际终`
+
+**结果 = list.append(结果, 列表[下标])**
+
+**下标 = 下标 + 1**
+
+`end`
+`return {ok: true, value: 结果}`
+

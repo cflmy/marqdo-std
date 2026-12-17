@@ -9,7 +9,7 @@
 | `clock.mq.md` | `std:clock` | 项目模式 Unix 毫秒 |
 | `datetime.mq.md` | `std:datetime` | UTC ISO-8601 格式化/解析 |
 | `env.mq.md` | `std:env` | 仅授权名称的环境读取 |
-| `process.mq.md` | `std:process` | 显式授权程序、超时与输出上限 |
+| `process.mq.md` | `std:process` | 显式授权程序、有界预算、真实终态、运行期任务句柄 |
 | `random.mq.md` | `std:random` | OS 熵生成的字节/整数 |
 
 `modules/` 保存将来 Bundle 根下的相对路径；Bundle 与 `stdlib.json` 由父仓唯一生产者生成，本仓不维护第二份官方 manifest。
@@ -35,6 +35,6 @@ scripts/test.sh
 
 ## 边界
 
-不实现语言内核、Host 权限、资源原语或其他标准库；`clock`/`env`/`process`/`random` 只包装现行 Host 授权请求，不接管权限或 OS 监督；不新增 IANA 时区、进程监督器或密码学随机 API。
+不实现语言内核、Host 权限、资源原语或其他标准库；`clock`/`env`/`process`/`random` 只包装现行 Host 授权请求，不接管权限或 OS 监督。`process` 的任务句柄、有界输出、超时与进程组回收都由 CLI 的同一监督器提供（ADR-0078），本仓不新增监督器；不新增 IANA 时区或密码学随机 API。
 
 [生态迁移台账](https://github.com/cflmy/marqdo/blob/main/docs/MIGRATION.md) · [开发流程](https://github.com/cflmy/marqdo/blob/main/docs/DEVELOPMENT.md)

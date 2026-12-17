@@ -1,0 +1,123 @@
+{
+  "schema": "marqdo.stdlib-test-case",
+  "schema_version": 1,
+  "name": "cli",
+  "file": "cli.mq.md",
+  "require_module": "cli.mq.md",
+  "args": ["--mode", "pure"],
+  "stdin": "",
+  "env": {},
+  "expected_stdout": "",
+  "expected_terminal": {
+    "entries": {
+      "基本": {
+        "entries": {
+          "_": {
+            "items": [
+              {
+                "type": "text",
+                "value": "rest"
+              }
+            ],
+            "type": "list"
+          },
+          "input": {
+            "type": "text",
+            "value": "data.csv"
+          },
+          "verbose": {
+            "type": "bool",
+            "value": true
+          }
+        },
+        "type": "map"
+      },
+      "无位置": {
+        "entries": {
+          "_": {
+            "items": [],
+            "type": "list"
+          },
+          "flag": {
+            "type": "bool",
+            "value": true
+          },
+          "x": {
+            "type": "text",
+            "value": "1"
+          }
+        },
+        "type": "map"
+      },
+      "显式开关": {
+        "entries": {
+          "_": {
+            "items": [
+              {
+                "type": "text",
+                "value": "data.csv"
+              }
+            ],
+            "type": "list"
+          },
+          "verbose": {
+            "type": "bool",
+            "value": true
+          },
+          "x": {
+            "type": "text",
+            "value": "1"
+          }
+        },
+        "type": "map"
+      },
+      "省略码": {
+        "type": "text",
+        "value": "cli.invalid_args"
+      },
+      "空选项码": {
+        "type": "text",
+        "value": "cli.empty_option_name"
+      },
+      "等号与短": {
+        "entries": {
+          "_": {
+            "items": [
+              {
+                "type": "text",
+                "value": "--literal"
+              },
+              {
+                "type": "text",
+                "value": "-"
+              }
+            ],
+            "type": "list"
+          },
+          "a": {
+            "type": "bool",
+            "value": true
+          },
+          "b": {
+            "type": "bool",
+            "value": true
+          },
+          "count": {
+            "type": "text",
+            "value": "3"
+          },
+          "o": {
+            "type": "text",
+            "value": "out.txt"
+          }
+        },
+        "type": "map"
+      },
+      "非文本码": {
+        "type": "text",
+        "value": "cli.invalid_args"
+      }
+    },
+    "type": "map"
+  }
+}

@@ -919,16 +919,100 @@ JSON 数字：可选负号、整数位、可选小数位、可选指数；含 ./
 `end`
 `return {ok: true, value: 结果}`
 
+## 校验安全整数
+
+`params(值)`
+
+递归检查 JSON 值中的所有整数是否落在 IEEE 754 安全整数范围 [-9007199254740991, 9007199254740991] 内；
+超界返回可恢复错误 json.unsafe_integer。
+
+**类别 = 类型(值)**
+
+`if 类别 == "Int"`
+
+`if 值 < -9007199254740991 or 值 > 9007199254740991`
+
+`return 失败("json.unsafe_integer", "整数超出 IEEE 754 安全整数范围 [-9007199254740991, 9007199254740991]")`
+
+`end`
+`return {ok: true, value: 值}`
+
+`end`
+`if 类别 == "List"`
+
+**下标 = 0**
+
+`while 下标 < 长度(值)`
+
+**项 = 校验安全整数(值[下标])**
+
+`if not 项.ok`
+
+`return 项`
+
+`end`
+**下标 = 下标 + 1**
+
+`end`
+`return {ok: true, value: 值}`
+
+`end`
+`if 类别 == "Map"`
+
+**键表 = map.keys(值)**
+
+**下标 = 0**
+
+`while 下标 < 长度(键表)`
+
+**项 = 校验安全整数(map.get(值, 键表[下标]))**
+
+`if not 项.ok`
+
+`return 项`
+
+`end`
+**下标 = 下标 + 1**
+
+`end`
+`return {ok: true, value: 值}`
+
+`end`
+`return {ok: true, value: 值}`
+
 ## 严格解析
 
-`params(文本)`
+`params(内容, 选项 = None)`
 
 在普通解析之外显式选择严格语义：拒绝同一对象层内的重复键（按解码后
-键比较）与无法表示为有限值的数字；普通 json.解析 的公开行为不变。
+键比较）与无法表示为有限值的数字；传入可选 {safe_int: true} 时额外拒绝
+超出 IEEE 754 安全整数范围的整数（json.unsafe_integer）；普通 json.解析 的公开行为不变。
 
-**点 = text.codepoints(文本)**
+**检查安全整数 = false**
 
-`if 嵌套深度(文本) > 128`
+`if 选项 != None`
+
+`if 类型(选项) != "Map"`
+
+`return 失败("json.invalid_options", "选项必须是 Map 或 None")`
+
+`end`
+`if map.has(选项, "safe_int")`
+
+**严整 = map.get(选项, "safe_int")**
+
+`if 类型(严整) != "Bool"`
+
+`return 失败("json.invalid_options", "选项 safe_int 必须是 Bool")`
+
+`end`
+**检查安全整数 = 严整**
+
+`end`
+`end`
+**点 = text.codepoints(内容)**
+
+`if 嵌套深度(内容) > 128`
 `return 失败("json.depth", "嵌套深度超过 128")`
 `end`
 
@@ -944,7 +1028,24 @@ JSON 数字：可选负号、整数位、可选小数位、可选指数；含 ./
 `return 失败("json.trailing", "值后存在多余输入")`
 `end`
 
-`return 解析(文本)`
+**已解析 = 解析(内容)**
+
+`if not 已解析.ok`
+
+`return 已解析`
+
+`end`
+`if 检查安全整数`
+
+**安全 = 校验安全整数(已解析.value)**
+
+`if not 安全.ok`
+
+`return 安全`
+
+`end`
+`end`
+`return 已解析`
 
 ## 严格检查值
 
