@@ -4,12 +4,13 @@
 id = "std-core"
 path = "core"
 kind = "stdlib"
-state = "planned"
+state = "active"
 owner = "cflmy"
 scope = "Result 与基础数值"
 requires = ["cli"]
 checks_with = []
 release = "base"
+entry = "scripts/test.sh"
 
 [[component]]
 id = "std-collections"
@@ -39,12 +40,13 @@ entry = "scripts/test.sh"
 id = "std-encoding"
 path = "encoding"
 kind = "stdlib"
-state = "planned"
+state = "active"
 owner = "cflmy"
 scope = "Base64、Base32 和 Hex"
-requires = ["cli", "std-core", "std-text"]
-checks_with = []
+requires = ["cli"]
+checks_with = ["std-text"]
 release = "base"
+entry = "scripts/test.sh"
 
 [[component]]
 id = "std-data"
@@ -98,9 +100,10 @@ entry = "scripts/test.sh"
 id = "std-net"
 path = "net"
 kind = "stdlib"
-state = "planned"
+state = "active"
 owner = "cflmy"
 scope = "TCP、UDP、TLS 和网络字节流"
-requires = ["cli", "std-io", "std-system"]
-checks_with = []
+requires = ["cli"]
+checks_with = ["std-system"]
 release = "base"
+entry = "scripts/test.sh"

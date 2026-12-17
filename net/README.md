@@ -1,14 +1,15 @@
 # marqdo-std-net
 
-本仓负责TCP、UDP、TLS 和网络字节流。当前状态为 `planned`。
+本仓负责受控、有界的 TCP / TLS 网络字节流薄封装（`std:net`）。当前状态为 `active`。
 
-## 首项任务
+## 模块与入口
 
-提供有界 TCP、UDP、TLS 和字节流，供上层协议复用。
+- `modules/net.mq.md`：对外发布的唯一模块源码（冻结发布路径 `net.mq.md`）。
+- `tests/`：独立验收用的纯端点/参数校验（`net-pure.mq.md`）与本地回环/未授权拒绝用例（`net-loopback.mq.md`）。
+- `scripts/test.sh`：独立 CI/验收入口，需显式传入 `MARQDO_BIN` 与包含 `net.mq.md` 的 `MARQDO_STDLIB_DIR`。
 
-## 目录
+## 依赖与平台
 
-- [modules/](modules/README.md) 存放对外发布的模块源码。
-- [tests/](tests/README.md) 存放独立验收用的输入和断言。
+- 依赖已验证的 `marqdo` CLI（`resource.open("tcp"|"tls", ...)` 与 `--allow-net` 权限边界）与默认 Stdlib Bundle（测试使用 `std:env`）。
 
-[生态迁移台账](https://github.com/cflmy/marqdo/blob/main/docs/MIGRATION.md) · [开发流程](https://github.com/cflmy/marqdo/blob/main/docs/DEVELOPMENT.md)
+[仓库规范](https://github.com/cflmy/marqdo/blob/main/docs/REPOSITORY-CONVENTIONS.md) · [开发流程](https://github.com/cflmy/marqdo/blob/main/docs/DEVELOPMENT.md)
