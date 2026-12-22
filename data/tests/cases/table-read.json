@@ -1,0 +1,44 @@
+{
+  "schema": "marqdo.stdlib-test-case",
+  "schema_version": 1,
+  "name": "table-read",
+  "file": "table-read.mq.md",
+  "require_module": "data/table.mq.md",
+  "args": [],
+  "stdin": "",
+  "env": {},
+  "expected_stdout": "",
+  "expected_terminal": {
+    "type": "map",
+    "entries": {
+      "gfm_ok": { "type": "bool", "value": true },
+      "不支持型码": { "type": "text", "value": "table.unsupported_type" },
+      "供应商": { "type": "text", "value": "上海 供应商 A" },
+      "剩余预算": { "type": "int", "decimal": "185" },
+      "单价列": {
+        "type": "list",
+        "items": [
+          { "type": "int", "decimal": "2" },
+          { "type": "int", "decimal": "3" },
+          { "type": "int", "decimal": "12" },
+          { "type": "int", "decimal": "15" }
+        ]
+      },
+      "多表歧义码": { "type": "text", "value": "document.ambiguous_table" },
+      "多表第二首列": { "type": "text", "value": "乙" },
+      "学号保留": { "type": "text", "value": "001" },
+      "未知列码": { "type": "text", "value": "table.unknown_column" },
+      "类型错列": { "type": "int", "decimal": "3" },
+      "类型错列名": { "type": "text", "value": "成绩" },
+      "类型错实际": { "type": "text", "value": "优秀" },
+      "类型错码": { "type": "text", "value": "table.type_mismatch" },
+      "类型错行": { "type": "int", "decimal": "3" },
+      "记录数": { "type": "int", "decimal": "4" },
+      "越界码": { "type": "text", "value": "table.outside_scope" },
+      "跨文档一致": { "type": "bool", "value": true },
+      "跨文档商品": { "type": "text", "value": "苹果" },
+      "转义备注": { "type": "text", "value": "A|B" },
+      "首物品": { "type": "text", "value": "电阻" }
+    }
+  }
+}

@@ -8,7 +8,7 @@
 | --- | --- | --- |
 | `data/json.mq.md` | `std:data/json` | 递归 JSON 解析/格式化（128 层上限、多值）；显式严格入口 `json.严格解析` 拒绝同层重复键（按解码后键比较，含转义等价）与无法表示为有限值的数字（`json.duplicate_key` / `json.non_finite_number`），普通 `json.解析` 行为不变。 |
 | `data/csv.mq.md` | `std:data/csv` | 引号单行/多行 CSV 解析与格式化 |
-| `data/table.mq.md` | `std:data/table` | Table 序列化：`连接片段`、`连接行`、`转义单元格`、`转GFM` |
+| `data/table.mq.md` | `std:data/table` | 原生表格读取与序列化：`读取`、`按类型读取`、`记录`、`记录集`、`取列`、`取值`（委托 `std:collections/table`）、`连接片段`、`连接行`、`转义单元格`、`转GFM`；契约见 [`stdlib/docs/TABLE-ACCESS.md`](../docs/TABLE-ACCESS.md) |
 
 **职责切分（本迁移内冻结）**：Table 值操作归 `std:collections/table`，本仓只保留序列化；不复制集合算法，不保留旧入口兼容转发。跨模块组合断言由根 Bundle 组合测试承担。
 

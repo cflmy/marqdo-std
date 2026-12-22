@@ -528,3 +528,213 @@
 `end`
 `return {ok: true, value: 结果}`
 
+## 校验表头唯一
+
+`params(列名列表)`
+
+检查表头是否存在重复列名。
+
+`外下标 = 0`
+
+`while 外下标 < 长度(列名列表)`
+
+`当前名 = 列名列表[外下标]`
+
+`内下标 = 外下标 + 1`
+
+`while 内下标 < 长度(列名列表)`
+
+`if 列名列表[内下标] == 当前名`
+
+`return {ok: false, code: "table.duplicate_column", message: "表头存在重复列名: " + 当前名, column_name: 当前名}`
+
+`end`
+`内下标 = 内下标 + 1`
+
+`end`
+`外下标 = 外下标 + 1`
+
+`end`
+`return {ok: true, value: 列名列表}`
+
+## 查找唯一列
+
+`params(列名列表, 目标列)`
+
+校验表头唯一并查找指定列名对应的 0 基列下标。
+
+`if 类型(目标列) != "Text" or 目标列 == ""`
+
+`return {ok: false, code: "table.invalid_column", message: "列名必须是非空文本"}`
+
+`end`
+`唯一 = 校验表头唯一(列名列表)`
+
+`if not 唯一.ok`
+
+`return 唯一`
+
+`end`
+`下标 = 0`
+
+`while 下标 < 长度(列名列表)`
+
+`if 列名列表[下标] == 目标列`
+
+`return {ok: true, value: 下标}`
+
+`end`
+`下标 = 下标 + 1`
+
+`end`
+`return {ok: false, code: "table.unknown_column", message: "表格不存在列名: " + 目标列, column_name: 目标列, columns: 列名列表}`
+
+## 构造行记录
+
+`params(列名列表, 行)`
+
+`记录对象 = {}`
+
+`列号 = 0`
+
+`while 列号 < 长度(列名列表)`
+
+`记录对象 = map.set(记录对象, 列名列表[列号], 行[列号])`
+
+`列号 = 列号 + 1`
+
+`end`
+`return 记录对象`
+
+## 记录
+
+`params(数据, 行号)`
+
+将指定 0 基行转换为按列名访问的 Map。
+
+`if 类型(数据) != "Table"`
+
+`return {ok: false, code: "table.invalid_table", message: "输入必须是 Table"}`
+
+`end`
+`if 类型(行号) != "Int" or 行号 < 0`
+
+`return {ok: false, code: "table.invalid_index", message: "行号必须是非负整数（0 基索引）"}`
+
+`end`
+`行数 = 长度(数据)`
+
+`if 行号 >= 行数`
+
+`return {ok: false, code: "table.out_of_range", message: "行号 " + 文本(行号) + " 超出表格行数 " + 文本(行数), index: 行号, row_count: 行数}`
+
+`end`
+`列名 = table.columns(数据)`
+
+`唯一 = 校验表头唯一(列名)`
+
+`if not 唯一.ok`
+
+`return 唯一`
+
+`end`
+`return {ok: true, value: 构造行记录(列名, table.row(数据, 行号))}`
+
+## 记录集
+
+`params(数据)`
+
+将整张表格转换为 List of Maps。
+
+`if 类型(数据) != "Table"`
+
+`return {ok: false, code: "table.invalid_table", message: "输入必须是 Table"}`
+
+`end`
+`列名 = table.columns(数据)`
+
+`唯一 = 校验表头唯一(列名)`
+
+`if not 唯一.ok`
+
+`return 唯一`
+
+`end`
+`结果 = []`
+
+`行号 = 0`
+
+`while 行号 < 长度(数据)`
+
+`结果 = list.append(结果, 构造行记录(列名, table.row(数据, 行号)))`
+
+`行号 = 行号 + 1`
+
+`end`
+`return {ok: true, value: 结果}`
+
+## 取列
+
+`params(数据, 列名)`
+
+按列名获取整列数据列表。
+
+`if 类型(数据) != "Table"`
+
+`return {ok: false, code: "table.invalid_table", message: "输入必须是 Table"}`
+
+`end`
+`定位 = 查找唯一列(table.columns(数据), 列名)`
+
+`if not 定位.ok`
+
+`return 定位`
+
+`end`
+`列下标 = 定位.value`
+
+`结果 = []`
+
+`行号 = 0`
+
+`while 行号 < 长度(数据)`
+
+`结果 = list.append(结果, table.cell(数据, 行号, 列下标))`
+
+`行号 = 行号 + 1`
+
+`end`
+`return {ok: true, value: 结果}`
+
+## 取值
+
+`params(数据, 行号, 列名)`
+
+按 0 基行号与列名访问单个单元格值。
+
+`if 类型(数据) != "Table"`
+
+`return {ok: false, code: "table.invalid_table", message: "输入必须是 Table"}`
+
+`end`
+`if 类型(行号) != "Int" or 行号 < 0`
+
+`return {ok: false, code: "table.invalid_index", message: "行号必须是非负整数（0 基索引）"}`
+
+`end`
+`行数 = 长度(数据)`
+
+`if 行号 >= 行数`
+
+`return {ok: false, code: "table.out_of_range", message: "行号 " + 文本(行号) + " 超出表格行数 " + 文本(行数), index: 行号, row_count: 行数}`
+
+`end`
+`定位 = 查找唯一列(table.columns(数据), 列名)`
+
+`if not 定位.ok`
+
+`return 定位`
+
+`end`
+`return {ok: true, value: table.cell(数据, 行号, 定位.value)}`
+

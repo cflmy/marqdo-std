@@ -6,7 +6,7 @@
 
 | 发布路径 | 公开导入 | 职责 |
 | --- | --- | --- |
-| `collections/table.mq.md` | `std:collections/table` | Table 值操作：选择列、过滤、插入有序、排序、追加行、设置单元格、连接、分组 |
+| `collections/table.mq.md` | `std:collections/table` | Table 值操作与访问：选择列、过滤、插入有序、排序、追加行、设置单元格、连接、分组、排序列表、按字段排序、切片、`记录`、`记录集`、`取列`、`取值`；契约见 [`stdlib/docs/TABLE-ACCESS.md`](../docs/TABLE-ACCESS.md) |
 
 **公开路径调整（本迁移内的库组织调整）**：原 `std:data/table` 的 Table 值操作入口迁移为 `std:collections/table`；序列化（`连接片段`/`连接行`/`转义单元格`/`转GFM`）归 `std:data/table`。不保留旧路径兼容转发，不复制第二份算法；已知消费者在同一候选内更新，跨模块组合断言由根 Bundle 组合测试承担。
 

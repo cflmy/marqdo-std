@@ -1,0 +1,38 @@
+{
+  "schema": "marqdo.stdlib-test-case",
+  "schema_version": 1,
+  "name": "table-access",
+  "file": "table-access.mq.md",
+  "require_module": "collections/table.mq.md",
+  "args": [],
+  "stdin": "",
+  "env": {},
+  "expected_stdout": "",
+  "expected_terminal": {
+    "type": "map",
+    "entries": {
+      "单值": { "type": "text", "value": "李四" },
+      "成绩列": {
+        "type": "list",
+        "items": [
+          { "type": "int", "decimal": "95" },
+          { "type": "int", "decimal": "87" }
+        ]
+      },
+      "缺列码": { "type": "text", "value": "table.unknown_column" },
+      "行数": { "type": "int", "decimal": "2" },
+      "负行码": { "type": "text", "value": "table.invalid_index" },
+      "越界码": { "type": "text", "value": "table.out_of_range" },
+      "重列码": { "type": "text", "value": "table.duplicate_column" },
+      "非表码": { "type": "text", "value": "table.invalid_table" },
+      "首条": {
+        "type": "map",
+        "entries": {
+          "姓名": { "type": "text", "value": "张三" },
+          "学号": { "type": "text", "value": "001" },
+          "成绩": { "type": "int", "decimal": "95" }
+        }
+      }
+    }
+  }
+}
